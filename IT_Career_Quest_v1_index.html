@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>IT Career Quest v1.0</title>
+<style>
+:root{--bg:#07111f;--panel:#10243b;--panel2:#163452;--line:#2a4d6d;--text:#f5f8fc;--muted:#9fb4ca;--cyan:#35d0ff;--purple:#8468ff;--green:#42da8b;--red:#ff6478;--gold:#ffc857}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(circle at 15% 0,rgba(53,208,255,.15),transparent 35%),radial-gradient(circle at 100% 18%,rgba(132,104,255,.15),transparent 30%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text)}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:980px;margin:auto;padding:18px 16px 34px}header{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.brand{display:flex;align-items:center;gap:12px}.logo{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 14px 30px rgba(53,208,255,.2)}h1{font-size:21px;margin:0}.subtitle{font-size:12px;color:var(--muted);margin-top:3px}.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.chip{border:1px solid var(--line);background:rgba(16,36,59,.86);border-radius:999px;padding:7px 10px;font-size:12px}
+.panel{background:linear-gradient(180deg,rgba(22,52,82,.96),rgba(16,36,59,.98));border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.22)}.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}.nav button{border:1px solid var(--line);background:#10243b;color:var(--text);border-radius:13px;padding:11px 7px;font-size:12px}.nav button.active{background:#1b4164;border-color:var(--cyan)}.screen{display:none;padding:20px}.screen.active{display:block}.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase}h2{font-size:29px;margin:7px 0}p{line-height:1.55}.muted{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.card{background:#0a1929;border:1px solid #294c6a;border-radius:17px;padding:16px}.card h3{margin:7px 0}.btn{border:0;background:linear-gradient(135deg,var(--cyan),var(--purple));color:white;padding:12px 15px;border-radius:12px;font-weight:800}.btn.secondary{background:#173553;border:1px solid #31597c}.btn.danger{background:#4b2030;border:1px solid #8c3c50}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.bar{height:9px;background:#06101b;border-radius:99px;overflow:hidden;margin-top:10px}.fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple))}.mission-map{display:grid;gap:10px}.mission{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;border:1px solid var(--line);border-radius:14px;background:#0c1d30}.mission strong{display:block}.mission small{color:var(--muted)}.tag{display:inline-block;padding:6px 9px;border-radius:999px;background:#193c5d;color:#cae4f7;font-size:12px}.question{background:#091827;border:1px solid #294d6d;border-radius:17px;padding:17px}.question h3{font-size:21px;margin:12px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:1px solid #335c7d;background:#122b46;color:var(--text);border-radius:13px;padding:14px;text-align:left}.answer.correct{border-color:var(--green);background:rgba(66,218,139,.15)}.answer.wrong{border-color:var(--red);background:rgba(255,100,120,.15)}.feedback{display:none;margin-top:13px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0c1d30}.feedback.show{display:block}.terminal{background:#02080e;border:1px solid #244762;color:#aaf6ca;border-radius:14px;padding:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.terminal input{width:100%;margin-top:12px;background:#07131e;border:1px solid #315a7b;color:#aaf6ca;padding:12px;border-radius:10px}.boss{border:1px solid #745a1b;background:linear-gradient(180deg,#30260e,#18190f);border-radius:17px;padding:17px}.hearts{font-size:23px;letter-spacing:3px}.achievement{padding:12px;border:1px solid var(--line);border-radius:13px;background:#0a1929;margin:8px 0}.achievement.unlocked{border-color:var(--gold)}table{width:100%;border-collapse:collapse}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}.ticket{border-left:4px solid var(--cyan)}.coin{color:var(--gold)}@media(max-width:650px){.cards,.answers{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}h2{font-size:25px}header{align-items:flex-start}.stats{max-width:170px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand"><div class="logo">IT</div><div><h1>IT Career Quest</h1><div class="subtitle">Version 1.0 · Career mode</div></div></div>
+<div class="stats"><div class="chip" id="levelChip">⭐ Level 1</div><div class="chip" id="xpChip">⚡ 0 XP</div><div class="chip" id="coinChip">🪙 0</div><div class="chip" id="heartChip">❤️ 3</div></div>
+</header>
+
+<div class="nav">
+<button class="active" data-screen="home">🏠 Home</button>
+<button data-screen="missions">🗺 Missions</button>
+<button data-screen="tickets">🛠 Tickets</button>
+<button data-screen="play">🎮 Play</button>
+<button data-screen="profile">🏆 Profile</button>
+</div>
+
+<div class="panel">
+<section id="home" class="screen active">
+<div class="eyebrow">Career mode</div><h2>Become an IT Hero</h2>
+<p class="muted">Complete missions, solve support tickets, earn XP and coins, defeat outage bosses, and master your certification topics.</p>
+<div class="cards" id="certCards"></div>
+<div class="actions"><button class="btn" onclick="startQuick('Mixed')">Start mixed mission</button><button class="btn secondary" onclick="startDaily()">Daily challenge</button><button class="btn secondary" onclick="startMock()">10-question mock exam</button></div>
+</section>
+
+<section id="missions" class="screen">
+<div class="eyebrow">Story progression</div><h2>Mission Map</h2>
+<div class="mission-map">
+<div class="mission"><div><strong>1. Help Desk Emergency</strong><small>CompTIA A+ troubleshooting</small></div><button class="btn secondary" onclick="startQuick('A+')">Play</button></div>
+<div class="mission"><div><strong>2. Network Outage</strong><small>Network+ diagnostics</small></div><button class="btn secondary" onclick="startQuick('Network+')">Play</button></div>
+<div class="mission"><div><strong>3. VLAN Rescue</strong><small>CCNA switching and routing</small></div><button class="btn secondary" onclick="startQuick('CCNA')">Play</button></div>
+<div class="mission"><div><strong>4. Cloud Migration</strong><small>Microsoft AZ-900</small></div><button class="btn secondary" onclick="startQuick('AZ-900')">Play</button></div>
+<div class="mission"><div><strong>5. Cisco CLI Lab</strong><small>Type real IOS commands</small></div><button class="btn secondary" onclick="startCLI()">Play</button></div>
+<div class="mission"><div><strong>6. Final Boss: Total Outage</strong><small>Mixed 10-question survival battle</small></div><button class="btn" onclick="startBoss()">Fight</button></div>
+</div>
+</section>
+
+<section id="tickets" class="screen">
+<div class="eyebrow">Support desk</div><h2>Incoming Tickets</h2>
+<p class="muted">Solve realistic workplace incidents and earn bonus coins.</p>
+<div class="cards" id="ticketCards"></div>
+</section>
+
+<section id="play" class="screen">
+<div class="eyebrow" id="playEyebrow">Quick mission</div><h2 id="playTitle">Mission</h2>
+<div id="gameArea"></div>
+</section>
+
+<section id="profile" class="screen">
+<div class="eyebrow">Player profile</div><h2>Your Progress</h2>
+<div id="profileStats"></div>
+<h3>Achievements</h3>
+<div id="achievements"></div>
+<h3>Weak areas</h3>
+<div id="weakAreas"></div>
+<div class="actions"><button class="btn danger" onclick="resetProgress()">Reset progress</button></div>
+</section>
+</div>
+</div>
+
+<script>
+const BANK=[{"cert": "A+", "topic": "Hardware", "q": "A desktop powers on, but the motherboard emits memory beep codes and there is no display. What should you do first?", "choices": ["Replace the monitor", "Reseat the RAM", "Reinstall Windows", "Change DNS"], "a": 1, "why": "Memory beep codes usually indicate incorrectly seated, incompatible, or failed RAM."}, {"cert": "A+", "topic": "Operating Systems", "q": "Which Windows command displays the current IP configuration?", "choices": ["ipconfig", "format", "sfc", "net user"], "a": 0, "why": "ipconfig displays adapter IP addresses, gateways, and DNS information."}, {"cert": "A+", "topic": "Security", "q": "A fake Microsoft sign-in page is emailed to a user to steal credentials. What is this attack?", "choices": ["Phishing", "Tailgating", "Shoulder surfing", "Brute force"], "a": 0, "why": "Phishing uses deceptive messages and fake sites to steal sensitive information."}, {"cert": "A+", "topic": "Printers", "q": "A laser printer creates the same vertical line on every page. Which component is the likely cause?", "choices": ["Damaged drum", "Incorrect DNS", "Low RAM", "Wrong gateway"], "a": 0, "why": "A damaged or dirty imaging drum can create repeating marks or vertical lines."}, {"cert": "A+", "topic": "Cloud", "q": "A company uses a browser-based email application managed entirely by the provider. Which cloud model is this?", "choices": ["IaaS", "PaaS", "SaaS", "On-premises"], "a": 2, "why": "Software as a Service delivers a complete application managed by the provider."}, {"cert": "A+", "topic": "Mobile Devices", "q": "A laptop loses Wi-Fi whenever the screen angle changes. What is the most likely cause?", "choices": ["Loose antenna cable", "Failed SSD", "CMOS battery", "Page file size"], "a": 0, "why": "Laptop Wi-Fi antennas often run through the display assembly, so movement-related loss suggests a loose antenna lead."}, {"cert": "A+", "topic": "Troubleshooting", "q": "A Windows PC is unusually slow after a suspicious download. What should you do before removing malware?", "choices": ["Disable security tools", "Quarantine the device from the network", "Format the printer", "Change the monitor"], "a": 1, "why": "Isolating the device helps prevent malware from spreading or communicating externally."}, {"cert": "A+", "topic": "Networking", "q": "Which port is normally used by HTTPS?", "choices": ["21", "53", "80", "443"], "a": 3, "why": "HTTPS normally uses TCP port 443."}, {"cert": "Network+", "topic": "Core Services", "q": "Which service automatically assigns IP addresses and related network settings to clients?", "choices": ["DNS", "DHCP", "NTP", "SNMP"], "a": 1, "why": "DHCP leases IP addresses, subnet masks, gateways, and DNS settings."}, {"cert": "Network+", "topic": "Troubleshooting", "q": "A PC can ping 8.8.8.8 but cannot open websites by name. What should be checked first?", "choices": ["DNS", "RAM", "Printer driver", "Display cable"], "a": 0, "why": "IP connectivity works, but hostname resolution fails, which points to DNS."}, {"cert": "Network+", "topic": "Security", "q": "Which technology creates an encrypted tunnel across the internet?", "choices": ["VLAN", "VPN", "NAT", "PoE"], "a": 1, "why": "A VPN creates an encrypted tunnel over an untrusted network."}, {"cert": "Network+", "topic": "Wireless", "q": "Which Wi-Fi band usually gives better range but more interference?", "choices": ["2.4 GHz", "5 GHz", "6 GHz", "60 GHz"], "a": 0, "why": "2.4 GHz generally travels farther but has fewer channels and more interference."}, {"cert": "Network+", "topic": "Troubleshooting", "q": "A Windows client has an address beginning 169.254. What does this normally indicate?", "choices": ["Successful DHCP lease", "DHCP failure", "DNSSEC failure", "VPN connected"], "a": 1, "why": "169.254.0.0/16 is APIPA, usually assigned when DHCP cannot be reached."}, {"cert": "Network+", "topic": "Infrastructure", "q": "Which cable category supports 10 GbE up to 100 metres?", "choices": ["Cat 3", "Cat 5", "Cat 5e", "Cat 6a"], "a": 3, "why": "Cat 6a supports 10GBASE-T up to 100 metres."}, {"cert": "Network+", "topic": "Operations", "q": "Which protocol is commonly used to collect statistics from network devices?", "choices": ["SNMP", "SMB", "RDP", "SIP"], "a": 0, "why": "SNMP is used to monitor and manage network devices."}, {"cert": "Network+", "topic": "Concepts", "q": "At which OSI layer does a traditional Ethernet switch primarily operate?", "choices": ["Layer 1", "Layer 2", "Layer 3 only", "Layer 7"], "a": 1, "why": "Traditional switches forward Ethernet frames using MAC addresses at Layer 2."}, {"cert": "CCNA", "topic": "Switching", "q": "Which protocol prevents Layer 2 switching loops?", "choices": ["OSPF", "STP", "NAT", "DHCP"], "a": 1, "why": "Spanning Tree Protocol blocks redundant paths to prevent loops."}, {"cert": "CCNA", "topic": "VLANs", "q": "Which switchport mode carries traffic for multiple VLANs?", "choices": ["Access", "Trunk", "Console", "Shutdown"], "a": 1, "why": "A trunk carries frames for multiple VLANs, usually using 802.1Q tagging."}, {"cert": "CCNA", "topic": "Routing", "q": "Which Cisco command displays the IPv4 routing table?", "choices": ["show ip route", "show vlan brief", "show mac address-table", "show cdp neighbors"], "a": 0, "why": "show ip route displays known IPv4 routes and their sources."}, {"cert": "CCNA", "topic": "Subnetting", "q": "Which prefix provides 62 usable IPv4 host addresses?", "choices": ["/24", "/25", "/26", "/27"], "a": 2, "why": "A /26 provides 64 total addresses and 62 usable host addresses."}, {"cert": "CCNA", "topic": "Security", "q": "Which ACL type can filter by source, destination, protocol, and port?", "choices": ["Standard ACL", "Extended ACL", "Console ACL", "VLAN database"], "a": 1, "why": "Extended ACLs can match source and destination addresses, protocols, and Layer 4 ports."}, {"cert": "CCNA", "topic": "Routing", "q": "Which metric does OSPF use to choose the best path?", "choices": ["Hop count", "Cost", "Bandwidth only", "Administrative distance"], "a": 1, "why": "OSPF selects routes using the lowest cumulative cost."}, {"cert": "CCNA", "topic": "Automation", "q": "Which data format commonly uses key-value pairs and is widely used by REST APIs?", "choices": ["JSON", "VTP", "STP", "TFTP"], "a": 0, "why": "JSON is widely used by REST APIs to exchange structured data."}, {"cert": "CCNA", "topic": "IP Services", "q": "Which protocol synchronises network device clocks?", "choices": ["NTP", "FTP", "ARP", "ICMP"], "a": 0, "why": "Network Time Protocol synchronises device clocks."}, {"cert": "AZ-900", "topic": "Cloud Concepts", "q": "Which cloud model combines private infrastructure with public cloud services?", "choices": ["Public", "Private", "Hybrid", "Peer-to-peer"], "a": 2, "why": "Hybrid cloud combines private and public cloud resources."}, {"cert": "AZ-900", "topic": "Storage", "q": "Which Azure service stores large amounts of unstructured object data?", "choices": ["Azure Blob Storage", "Azure DNS", "Microsoft Entra ID", "Azure Policy"], "a": 0, "why": "Blob Storage is designed for unstructured data such as files, backups, and video."}, {"cert": "AZ-900", "topic": "Identity", "q": "Which Azure service provides cloud identity and access management?", "choices": ["Azure Load Balancer", "Microsoft Entra ID", "Azure Files", "Azure Monitor"], "a": 1, "why": "Microsoft Entra ID provides identity, authentication, and access management."}, {"cert": "AZ-900", "topic": "Governance", "q": "Which Azure service can enforce required tags and allowed deployment regions?", "choices": ["Azure Policy", "Azure Functions", "Azure Files", "Azure Bastion"], "a": 0, "why": "Azure Policy evaluates and enforces organisational rules."}, {"cert": "AZ-900", "topic": "Pricing", "q": "What does consumption-based pricing mean?", "choices": ["Pay once forever", "Pay according to usage", "Hardware is always free", "Only pay for support"], "a": 1, "why": "Consumption-based pricing charges according to the resources consumed."}, {"cert": "AZ-900", "topic": "Architecture", "q": "What is an Azure resource group?", "choices": ["A physical datacentre", "A logical container for related resources", "A billing currency", "A password policy"], "a": 1, "why": "A resource group is a logical container for managing related Azure resources."}, {"cert": "AZ-900", "topic": "Reliability", "q": "Availability Zones primarily protect against what?", "choices": ["Datacentre-level failure within a region", "Weak passwords", "Incorrect DNS", "All global disasters"], "a": 0, "why": "Availability Zones are separate physical locations within a region and improve resilience to datacentre failures."}, {"cert": "AZ-900", "topic": "Compute", "q": "Which Azure service runs event-driven code without managing servers?", "choices": ["Azure Functions", "Azure Virtual Network", "Azure Policy", "Azure Files"], "a": 0, "why": "Azure Functions is a serverless compute service."}];
+const TICKETS=[{"title": "No Internet in Accounts", "cert": "Network+", "story": "The Accounts team can reach the local file server but no websites load. Pinging 8.8.8.8 succeeds.", "choices": ["Replace every switch", "Check DNS settings", "Replace all RAM", "Reinstall Office"], "a": 1, "why": "The network path works, but name resolution fails, so DNS is the most likely issue."}, {"title": "Laptop Will Not Boot", "cert": "A+", "story": "A laptop powers on, the fan spins, and then it gives memory beep codes after a RAM upgrade.", "choices": ["Reseat the RAM", "Replace the printer", "Change the subnet", "Disable HTTPS"], "a": 0, "why": "The issue started after a RAM change and the beep codes point directly to memory."}, {"title": "VLAN 20 Cannot Reach the Gateway", "cert": "CCNA", "story": "Hosts in VLAN 20 have valid IP addresses but cannot reach the default gateway. The switch trunk is up.", "choices": ["Check the SVI or router subinterface", "Replace every endpoint", "Disable STP", "Remove all VLANs"], "a": 0, "why": "Inter-VLAN routing depends on an SVI or router subinterface configured for that VLAN."}, {"title": "Azure Storage Choice", "cert": "AZ-900", "story": "A company needs low-cost storage for millions of images and backup files.", "choices": ["Azure Blob Storage", "Microsoft Entra ID", "Azure DNS", "Azure Policy"], "a": 0, "why": "Blob Storage is designed for large-scale unstructured object data."}];
+const CLI=[{"prompt": "You are in global configuration mode. Create VLAN 20.", "answers": ["vlan 20"], "why": "The command `vlan 20` creates VLAN 20 and enters VLAN configuration mode."}, {"prompt": "You are in interface configuration mode. Enable the interface.", "answers": ["no shutdown", "no shut"], "why": "`no shutdown` removes the administrative shutdown state."}, {"prompt": "From privileged EXEC mode, show a concise list of interfaces and IP status.", "answers": ["show ip interface brief", "show ip int brief", "sh ip int br"], "why": "`show ip interface brief` provides a concise interface and status summary."}, {"prompt": "Set an access switchport to VLAN 20 from interface configuration mode.", "answers": ["switchport access vlan 20"], "why": "`switchport access vlan 20` assigns the access port to VLAN 20."}];
+let state=JSON.parse(localStorage.getItem('itcq-v1-final'))||{xp:0,coins:0,answered:0,correct:0,hearts:3,domains:{},bossWins:0,dailyDone:'',ticketsDone:{}};
+let queue=[],idx=0,locked=false,mode='quiz',bossCorrect=0,currentTicket=null;
+
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchScreen(b.dataset.screen));
+function switchScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));if(id==='profile')renderProfile();if(id==='tickets')renderTickets()}
+function save(){localStorage.setItem('itcq-v1-final',JSON.stringify(state));renderAll()}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function statsFor(cert){let entries=Object.entries(state.domains).filter(([k])=>k.startsWith(cert+'|'));let a=entries.reduce((s,[,v])=>s+v.a,0),c=entries.reduce((s,[,v])=>s+v.c,0);return {a,c,p:a?Math.round(c/a*100):0}}
+function renderAll(){
+ let level=Math.floor(state.xp/500)+1;
+ document.getElementById('levelChip').textContent='⭐ Level '+level;
+ document.getElementById('xpChip').textContent='⚡ '+state.xp+' XP';
+ document.getElementById('coinChip').textContent='🪙 '+state.coins;
+ document.getElementById('heartChip').textContent='❤️ '+state.hearts;
+ let icons={'A+':'🖥','Network+':'🌐','CCNA':'🧩','AZ-900':'☁️'};
+ document.getElementById('certCards').innerHTML=['A+','Network+','CCNA','AZ-900'].map(c=>{let s=statsFor(c);return `<div class="card"><div class="eyebrow">${icons[c]} Path</div><h3>${c}</h3><p class="muted">${s.a} answered · ${s.p}% accuracy</p><div class="bar"><div class="fill" style="width:${s.p}%"></div></div><div class="actions"><button class="btn secondary" onclick="startQuick('${c}')">Play</button></div></div>`}).join('');
+ renderTickets();renderProfile();
+}
+function record(q,ok){
+ let k=q.cert+'|'+q.topic;state.domains[k]=state.domains[k]||{a:0,c:0};state.domains[k].a++;if(ok)state.domains[k].c++;
+ state.answered++;if(ok){state.correct++;state.xp+=50;state.coins+=5}else{state.xp+=10;state.hearts=Math.max(0,state.hearts-1)}save();
+}
+function startQuick(cert){
+ mode='quiz';queue=shuffle(cert==='Mixed'?BANK:BANK.filter(q=>q.cert===cert));idx=0;state.hearts=3;save();switchScreen('play');document.getElementById('playEyebrow').textContent=cert+' mission';document.getElementById('playTitle').textContent='Troubleshooting Mission';showQuiz();
+}
+function startMock(){
+ mode='mock';queue=shuffle(BANK).slice(0,10);idx=0;state.hearts=99;save();switchScreen('play');document.getElementById('playEyebrow').textContent='Mock exam';document.getElementById('playTitle').textContent='10-Question Mixed Exam';showQuiz();
+}
+function startDaily(){
+ let today=new Date().toDateString();if(state.dailyDone===today){alert('Daily challenge already completed today.');return}
+ mode='daily';queue=shuffle(BANK).slice(0,5);idx=0;state.hearts=3;save();switchScreen('play');document.getElementById('playEyebrow').textContent='Daily challenge';document.getElementById('playTitle').textContent='Five Question Sprint';showQuiz();
+}
+function showQuiz(){
+ locked=false;let q=queue[idx];if(!q){completeMission();return}
+ document.getElementById('gameArea').innerHTML=`<div class="question"><div style="display:flex;justify-content:space-between;gap:8px"><span class="tag">${q.cert} · ${q.topic}</span><span class="muted">${idx+1} / ${queue.length}</span></div><h3>${q.q}</h3><div class="answers">${q.choices.map((x,i)=>`<button class="answer" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${x}</button>`).join('')}</div><div id="feedback" class="feedback"></div><div class="actions"><button id="nextBtn" class="btn" style="display:none" onclick="next()">Next →</button></div></div>`;
+}
+function answer(i){
+ if(locked)return;locked=true;let q=queue[idx],ok=i===q.a;document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});
+ record(q,ok);if(mode==='boss'&&ok)bossCorrect++;let f=document.getElementById('feedback');f.classList.add('show');f.innerHTML=`<strong style="color:${ok?'var(--green)':'var(--gold)'}">${ok?'Correct! +50 XP, +5 coins':'Not quite. +10 XP'}</strong><br><br>${q.why}`;
+ document.getElementById('nextBtn').style.display='inline-block';
+}
+function next(){if(state.hearts===0&&mode==='boss'){bossLost();return}idx++;showQuiz()}
+function completeMission(){
+ if(mode==='daily'){state.dailyDone=new Date().toDateString();state.coins+=25}
+ if(mode==='mock'){state.coins+=20}
+ if(mode==='boss'){state.bossWins++;state.xp+=250;state.coins+=100;save();document.getElementById('gameArea').innerHTML=`<div class="boss"><div class="eyebrow">Boss defeated</div><h3>Total Outage Restored</h3><p>You scored ${bossCorrect} / ${queue.length} and earned 250 XP plus 100 coins.</p><button class="btn" onclick="switchScreen('home')">Return home</button></div>`;return}
+ save();document.getElementById('gameArea').innerHTML=`<div class="question"><h3>Mission complete</h3><p>Your XP, coins, and accuracy have been saved.</p><button class="btn" onclick="switchScreen('home')">Return home</button></div>`;
+}
+function startBoss(){
+ mode='boss';bossCorrect=0;queue=shuffle(BANK).slice(0,10);idx=0;state.hearts=3;save();switchScreen('play');document.getElementById('playEyebrow').textContent='Boss battle';document.getElementById('playTitle').textContent='Total Network Outage';document.getElementById('gameArea').innerHTML=`<div class="boss"><div class="hearts">❤️❤️❤️</div><h3>The enterprise network is failing</h3><p>Answer 10 mixed questions. Three wrong answers will end the battle.</p><button class="btn" onclick="showQuiz()">Begin battle</button></div>`;
+}
+function bossLost(){document.getElementById('gameArea').innerHTML=`<div class="boss"><h3>Boss battle failed</h3><p>You ran out of hearts. Review your weak areas and try again.</p><button class="btn" onclick="startBoss()">Retry</button></div>`}
+function startCLI(){
+ mode='cli';queue=shuffle(CLI);idx=0;state.hearts=3;save();switchScreen('play');document.getElementById('playEyebrow').textContent='Cisco CLI';document.getElementById('playTitle').textContent='IOS Command Lab';showCLI();
+}
+function showCLI(){
+ locked=false;let q=queue[idx];if(!q){completeMission();return}
+ document.getElementById('gameArea').innerHTML=`<div class="question"><span class="tag">CCNA · CLI Lab</span><h3>${q.prompt}</h3><div class="terminal">Switch(config)#<input id="cliInput" placeholder="Type command" autocomplete="off"></div><div class="actions"><button class="btn" onclick="checkCLI()">Run command</button></div><div id="feedback" class="feedback"></div><div class="actions"><button id="nextBtn" class="btn secondary" style="display:none" onclick="idx++;showCLI()">Next →</button></div></div>`;
+}
+function checkCLI(){
+ if(locked)return;locked=true;let q=queue[idx],v=(document.getElementById('cliInput').value||'').trim().toLowerCase().replace(/\s+/g,' '),ok=q.answers.includes(v);
+ record({cert:'CCNA',topic:'CLI Lab'},ok);let f=document.getElementById('feedback');f.classList.add('show');f.innerHTML=`<strong style="color:${ok?'var(--green)':'var(--gold)'}">${ok?'Command accepted':'Command not accepted'}</strong><br><br>${q.why}`;document.getElementById('nextBtn').style.display='inline-block';
+}
+function renderTickets(){
+ document.getElementById('ticketCards').innerHTML=TICKETS.map((t,i)=>`<div class="card ticket"><div class="eyebrow">${t.cert} ticket</div><h3>${t.title}</h3><p class="muted">${t.story}</p><button class="btn secondary" onclick="startTicket(${i})">${state.ticketsDone[i]?'Replay':'Solve ticket'}</button></div>`).join('');
+}
+function startTicket(i){
+ currentTicket={...TICKETS[i],index:i};mode='ticket';state.hearts=3;save();switchScreen('play');document.getElementById('playEyebrow').textContent='Help desk ticket';document.getElementById('playTitle').textContent=currentTicket.title;
+ document.getElementById('gameArea').innerHTML=`<div class="question"><span class="tag">${currentTicket.cert} · Support Ticket</span><h3>${currentTicket.story}</h3><div class="answers">${currentTicket.choices.map((x,j)=>`<button class="answer" onclick="answerTicket(${j})">${String.fromCharCode(65+j)}. ${x}</button>`).join('')}</div><div id="feedback" class="feedback"></div></div>`;
+}
+function answerTicket(i){
+ if(locked)return;locked=true;let ok=i===currentTicket.a;document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===currentTicket.a)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});
+ record({cert:currentTicket.cert,topic:'Support Ticket'},ok);if(ok){state.ticketsDone[currentTicket.index]=true;state.coins+=25}save();let f=document.getElementById('feedback');f.classList.add('show');f.innerHTML=`<strong style="color:${ok?'var(--green)':'var(--gold)'}">${ok?'Ticket resolved! +25 bonus coins':'Ticket unresolved'}</strong><br><br>${currentTicket.why}<div class="actions"><button class="btn" onclick="switchScreen('tickets')">Back to tickets</button></div>`;
+}
+function renderProfile(){
+ let acc=state.answered?Math.round(state.correct/state.answered*100):0;
+ document.getElementById('profileStats').innerHTML=`<div class="cards"><div class="card"><h3>${state.xp} XP</h3><p class="muted">Total experience</p></div><div class="card"><h3>${state.coins} coins</h3><p class="muted">Earned rewards</p></div><div class="card"><h3>${acc}%</h3><p class="muted">Overall accuracy</p></div><div class="card"><h3>${state.bossWins}</h3><p class="muted">Bosses defeated</p></div></div>`;
+ let ach=[['First Steps',state.answered>=1,'Answer your first question'],['Knowledge Seeker',state.answered>=25,'Answer 25 questions'],['Sharp Mind',acc>=80&&state.answered>=10,'Reach 80% accuracy'],['Ticket Master',Object.keys(state.ticketsDone).length>=4,'Resolve all support tickets'],['Boss Slayer',state.bossWins>=1,'Defeat the Total Outage boss'],['Level 5',state.xp>=2000,'Reach Level 5']];
+ document.getElementById('achievements').innerHTML=ach.map(a=>`<div class="achievement ${a[1]?'unlocked':''}"><strong>${a[1]?'🏆':'🔒'} ${a[0]}</strong><div class="muted">${a[2]}</div></div>`).join('');
+ let weak=Object.entries(state.domains).filter(([,v])=>v.a>=2).sort((a,b)=>(a[1].c/a[1].a)-(b[1].c/b[1].a)).slice(0,5);
+ document.getElementById('weakAreas').innerHTML=weak.length?'<table><tr><th>Domain</th><th>Accuracy</th></tr>'+weak.map(([k,v])=>`<tr><td>${k.replace('|',' · ')}</td><td>${Math.round(v.c/v.a*100)}%</td></tr>`).join('')+'</table>':'<p class="muted">Play more missions to identify weak areas.</p>';
+}
+function resetProgress(){if(confirm('Reset all progress?')){localStorage.removeItem('itcq-v1-final');location.reload()}}
+renderAll();
+</script>
+</body></html>
